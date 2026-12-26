@@ -11,10 +11,10 @@ and let $M_k(r) = \min\{n \ge 1 : U_k(n) \ge r\}$. Erdős Problem #979 asks whet
 ## Prior Work & New Frontier
 
 - **Erdős Problem a Day working report (28 July 2026) & OEIS A349764 (M. S. Branicky, 2021):** Established exact values $M_4(1..4) = 64,\; 726{,}724,\; 141{,}339{,}844,\; 199{,}898{,}912{,}404$, with $U_4(n) \le 4$ below $5.21 \times 10^{12}$, noting that $M_4(5)$ might even be infinite as far as was known.
-- **jartox11 (`erdos-mining/problems/979`, Dec 2026):** Proved exhaustively that $U_4(n) \le 4$ for all $n < 10^{17}$ (finding $1{,}037$ integers with $U_4(n) = 4$), giving the lower bound $M_4(5) \ge 10^{17}$, and reported no 5-way integer found in a non-exhaustive pass up to $1.1 \times 10^{18}$.
-- **This repository:** Establishes the **first explicit integer with five representations as a sum of four fourth powers of primes**, proving
-  $$10^{17} \le M_4(5) \le 4{,}185{,}906{,}307{,}332{,}036{,}004 \approx 4.1859 \times 10^{18}$$
-  (combining our explicit upper bound with jartox11's $10^{17}$ exhaustive lower bound). All **20 primes** across the five quadruples are **strictly distinct**, so this simultaneously gives an explicit upper bound for the strictly-distinct-primes variant as well.
+- **jartox11 (`erdos-mining/problems/979`, Dec 2026):** Reported an exhaustive search showing $U_4(n) \le 4$ for all $n < 10^{17}$ (finding $1{,}037$ integers with $U_4(n) = 4$), giving the lower bound $M_4(5) \ge 10^{17}$ (independently reproduced on Erdős Problem a Day up to $10^{15}$), and reported no 5-way integer found in a non-exhaustive pass up to $1.1 \times 10^{18}$.
+- **This repository:** Establishes the **first explicit integer with five representations as a sum of four fourth powers of primes**, proving the upper bound $M_4(5) \le 4{,}185{,}906{,}307{,}332{,}036{,}004 \approx 4.1859 \times 10^{18}$. Using `jartox11`'s $10^{17}$ lower-bound result (independently verified on Erdős Problem a Day up to $10^{15}$) for the lower endpoint gives the bracket
+  $$10^{17} \le M_4(5) \le 4{,}185{,}906{,}307{,}332{,}036{,}004 \approx 4.1859 \times 10^{18}.$$
+  All **20 primes** across the five quadruples are **strictly distinct**, so this simultaneously gives an explicit upper bound for the strictly-distinct-primes variant as well.
 
 ## Certified 5-Way Witness
 
@@ -44,4 +44,4 @@ python3 verify.py --self-test  # Control + 3 planted-fault negative controls
 
 ## Scope Caveat
 
-This witness is an **upper bound** on $M_4(5)$, not a proof that $4{,}185{,}906{,}307{,}332{,}036{,}004$ is the minimal 5-way integer (there could exist a smaller 5-way integer in $[10^{17}, 4.1859 \times 10^{18})$ in another residue class). The unboundedness conjecture $\limsup U_4(n) = \infty$ remains open.
+This witness is an **upper bound** on $M_4(5)$, not a proof that $4{,}185{,}906{,}307{,}332{,}036{,}004$ is the minimal 5-way integer (there could exist a smaller 5-way integer below $4.1859 \times 10^{18}$ in another residue class; the $10^{17}$ lower endpoint in the bracket above relies on `jartox11`'s result, independently reproduced by Erdős Problem a Day up to $10^{15}$). The unboundedness conjecture $\limsup U_4(n) = \infty$ remains open.
